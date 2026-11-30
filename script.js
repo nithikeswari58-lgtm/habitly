@@ -1,5 +1,5 @@
 // ======================================
-// HABITLY - WEEK 2 JAVASCRIPT
+// HABITLY - WEEK 2 + WEEK 3
 // ======================================
 
 // 1. SELECT HTML ELEMENTS
@@ -21,36 +21,36 @@ const quoteAuthor = document.getElementById("quoteAuthor");
 // 2. HABIT DATA
 
 const defaultHabits = [
-{
-id: 1,
-name: "Reading",
-emoji: "📚",
-completedDates: []
-},
-{
-id: 2,
-name: "Drink Water",
-emoji: "💧",
-completedDates: []
-},
-{
-id: 3,
-name: "Meditation",
-emoji: "🧘",
-completedDates: []
-},
-{
-id: 4,
-name: "Exercise",
-emoji: "🏃",
-completedDates: []
-},
-{
-id: 5,
-name: "Journaling",
-emoji: "✍️",
-completedDates: []
-}
+    {
+        id: 1,
+        name: "Reading",
+        emoji: "📚",
+        completedDates: []
+    },
+    {
+        id: 2,
+        name: "Drink Water",
+        emoji: "💧",
+        completedDates: []
+    },
+    {
+        id: 3,
+        name: "Meditation",
+        emoji: "🧘",
+        completedDates: []
+    },
+    {
+        id: 4,
+        name: "Exercise",
+        emoji: "🏃",
+        completedDates: []
+    },
+    {
+        id: 5,
+        name: "Journaling",
+        emoji: "✍️",
+        completedDates: []
+    }
 ];
 
 let habits = loadHabits();
@@ -61,61 +61,79 @@ let selectedEmoji = "🌱";
 
 function getTodayDate() {
 
-const date = new Date();
+    const date = new Date();
 
-const year = date.getFullYear();
+    const year = date.getFullYear();
 
-const month = String(date.getMonth() + 1).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0");
 
-const day = String(date.getDate()).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
 
-return `${year}-${month}-${day}`;
+    return `${year}-${month}-${day}`;
+
+}
+
+// WEEK 3: GET DATE BASED ON DAYS AGO
+
+function getDateString(daysAgo) {
+
+    const date = new Date();
+
+    date.setDate(date.getDate() - daysAgo);
+
+    const year = date.getFullYear();
+
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
 
 }
 
 // DISPLAY CURRENT DATE
 
 currentDate.textContent = new Date().toLocaleDateString("en-IN", {
-weekday: "long",
-day: "numeric",
-month: "long",
-year: "numeric"
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
 });
 
 // 4. LOAD HABITS FROM LOCAL STORAGE
 
 function loadHabits() {
 
-try {
+    try {
 
-    const savedHabits = localStorage.getItem("habitlyHabits");
+        const savedHabits = localStorage.getItem("habitlyHabits");
 
-    if (savedHabits !== null) {
+        if (savedHabits !== null) {
 
-        const parsedHabits = JSON.parse(savedHabits);
+            const parsedHabits = JSON.parse(savedHabits);
 
-        if (
-            Array.isArray(parsedHabits) &&
-            parsedHabits.every(habit =>
-                habit &&
-                typeof habit.id === "number" &&
-                typeof habit.name === "string" &&
-                typeof habit.emoji === "string" &&
-                Array.isArray(habit.completedDates)
-            )
-        ) {
-            return parsedHabits;
+            if (
+                Array.isArray(parsedHabits) &&
+                parsedHabits.every(habit =>
+                    habit &&
+                    typeof habit.id === "number" &&
+                    typeof habit.name === "string" &&
+                    typeof habit.emoji === "string" &&
+                    Array.isArray(habit.completedDates)
+                )
+            ) {
+                return parsedHabits;
+            }
+
         }
+
+    } catch (error) {
+
+        console.error("Unable to load habits:", error);
 
     }
 
-} catch (error) {
-
-    console.error("Unable to load habits:", error);
-
-}
-
-return defaultHabits;
+    return defaultHabits;
 
 }
 
@@ -123,17 +141,17 @@ return defaultHabits;
 
 function saveHabits() {
 
-try {
+    try {
 
-    localStorage.setItem("habitlyHabits", JSON.stringify(habits));
+        localStorage.setItem("habitlyHabits", JSON.stringify(habits));
 
-} catch (error) {
+    } catch (error) {
 
-    console.error("Unable to save habits:", error);
+        console.error("Unable to save habits:", error);
 
-    showMessage("Unable to save data. Please check browser storage.");
+        showMessage("Unable to save data. Please check browser storage.");
 
-}
+    }
 
 }
 
@@ -141,70 +159,70 @@ try {
 
 function createHabitCard(habit) {
 
-const isCompleted = habit.completedDates.includes(getTodayDate());
+    const isCompleted = habit.completedDates.includes(getTodayDate());
 
-return `
+    return `
 
-    <article class="habit-card">
+        <article class="habit-card">
 
-        <div class="habit-icon">${habit.emoji}</div>
+            <div class="habit-icon">${habit.emoji}</div>
 
-        <h3>${escapeHTML(habit.name)}</h3>
+            <h3>${escapeHTML(habit.name)}</h3>
 
-        <p class="habit-status">
+            <p class="habit-status">
 
-            ${isCompleted ? "✨ Completed today!" : "🌱 One step at a time."}
+                ${isCompleted ? "✨ Completed today!" : "🌱 One step at a time."}
 
-        </p>
+            </p>
 
-        <div class="habit-actions">
+            <div class="habit-actions">
 
-            <button
-                class="complete-btn ${isCompleted ? "completed" : ""}"
-                data-id="${habit.id}"
-                type="button"
-            >
+                <button
+                    class="complete-btn ${isCompleted ? "completed" : ""}"
+                    data-id="${habit.id}"
+                    type="button"
+                >
 
-                ${isCompleted ? "✓ Completed" : "Complete"}
+                    ${isCompleted ? "✓ Completed" : "Complete"}
 
-            </button>
+                </button>
 
-            <button
-                class="delete-btn"
-                data-id="${habit.id}"
-                type="button"
-                aria-label="Delete ${escapeHTML(habit.name)}"
-            >
+                <button
+                    class="delete-btn"
+                    data-id="${habit.id}"
+                    type="button"
+                    aria-label="Delete ${escapeHTML(habit.name)}"
+                >
 
-                🗑️
+                    🗑️
 
-            </button>
+                </button>
 
-        </div>
+            </div>
 
-    </article>
+        </article>
 
-`;
+    `;
 
 }
 
-// Prevent HTML injection through habit names.
+// PREVENT HTML INJECTION
 
 function escapeHTML(value) {
 
-return value.replace(/[&<>"']/g, character => {
+    return value.replace(/[&<>"']/g, character => {
 
-    const entities = {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    };
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
 
-    return entities[character];
+        return entities[character];
 
-});
+    });
 
 }
 
@@ -212,27 +230,27 @@ return value.replace(/[&<>"']/g, character => {
 
 function renderHabits() {
 
-if (habits.length === 0) {
+    if (habits.length === 0) {
 
-    habitGrid.innerHTML = `
+        habitGrid.innerHTML = `
 
-        <div class="empty-state">
+            <div class="empty-state">
 
-            <h3>🌱 No habits yet!</h3>
+                <h3>🌱 No habits yet!</h3>
 
-            <p>Start your growth journey by adding your first habit.</p>
+                <p>Start your growth journey by adding your first habit.</p>
 
-        </div>
+            </div>
 
-    `;
+        `;
 
-} else {
+    } else {
 
-    habitGrid.innerHTML = habits.map(createHabitCard).join("");
+        habitGrid.innerHTML = habits.map(createHabitCard).join("");
 
-}
+    }
 
-updateSummary();
+    updateSummary();
 
 }
 
@@ -240,15 +258,15 @@ updateSummary();
 
 function updateSummary() {
 
-const today = getTodayDate();
+    const today = getTodayDate();
 
-const completedCount = habits.filter(habit =>
-    habit.completedDates.includes(today)
-).length;
+    const completedCount = habits.filter(habit =>
+        habit.completedDates.includes(today)
+    ).length;
 
-doneToday.textContent = `${completedCount}/${habits.length}`;
+    doneToday.textContent = `${completedCount}/${habits.length}`;
 
-totalHabits.textContent = habits.length;
+    totalHabits.textContent = habits.length;
 
 }
 
@@ -256,7 +274,7 @@ totalHabits.textContent = habits.length;
 
 function showMessage(message) {
 
-formMessage.textContent = message;
+    formMessage.textContent = message;
 
 }
 
@@ -266,17 +284,17 @@ const emojiButtons = document.querySelectorAll(".emoji-btn");
 
 emojiButtons.forEach(button => {
 
-button.addEventListener("click", () => {
+    button.addEventListener("click", () => {
 
-    emojiButtons.forEach(btn =>
-        btn.classList.remove("selected")
-    );
+        emojiButtons.forEach(btn =>
+            btn.classList.remove("selected")
+        );
 
-    button.classList.add("selected");
+        button.classList.add("selected");
 
-    selectedEmoji = button.dataset.emoji;
+        selectedEmoji = button.dataset.emoji;
 
-});
+    });
 
 });
 
@@ -284,55 +302,55 @@ button.addEventListener("click", () => {
 
 habitForm.addEventListener("submit", function(event) {
 
-event.preventDefault();
+    event.preventDefault();
 
-const habitName = habitInput.value.trim();
+    const habitName = habitInput.value.trim();
 
-if (habitName === "") {
+    if (habitName === "") {
 
-    showMessage("Please enter a habit name.");
+        showMessage("Please enter a habit name.");
+
+        habitInput.focus();
+
+        return;
+
+    }
+
+    const duplicateHabit = habits.some(habit =>
+        habit.name.toLowerCase() === habitName.toLowerCase()
+    );
+
+    if (duplicateHabit) {
+
+        showMessage("This habit already exists. Try another one!");
+
+        return;
+
+    }
+
+    const newHabit = {
+
+        id: Date.now(),
+
+        name: habitName,
+
+        emoji: selectedEmoji,
+
+        completedDates: []
+
+    };
+
+    habits.push(newHabit);
+
+    saveHabits();
+
+    renderHabits();
+
+    habitForm.reset();
+
+    showMessage("Your new habit has been added successfully! 🌱");
 
     habitInput.focus();
-
-    return;
-
-}
-
-const duplicateHabit = habits.some(habit =>
-    habit.name.toLowerCase() === habitName.toLowerCase()
-);
-
-if (duplicateHabit) {
-
-    showMessage("This habit already exists. Try another one!");
-
-    return;
-
-}
-
-const newHabit = {
-
-    id: Date.now(),
-
-    name: habitName,
-
-    emoji: selectedEmoji,
-
-    completedDates: []
-
-};
-
-habits.push(newHabit);
-
-saveHabits();
-
-renderHabits();
-
-habitForm.reset();
-
-showMessage("Your new habit has been added successfully! 🌱");
-
-habitInput.focus();
 
 });
 
@@ -340,53 +358,33 @@ habitInput.focus();
 
 habitGrid.addEventListener("click", function(event) {
 
-const button = event.target.closest("button");
+    const button = event.target.closest("button");
 
-if (!button) return;
+    if (!button) return;
 
-const habitId = Number(button.dataset.id);
+    const habitId = Number(button.dataset.id);
 
-const habit = habits.find(item => item.id === habitId);
+    const habit = habits.find(item => item.id === habitId);
 
-if (!habit) return;
+    if (!habit) return;
 
+    // COMPLETE / UNDO
 
-// COMPLETE / UNDO
+    if (button.classList.contains("complete-btn")) {
 
-if (button.classList.contains("complete-btn")) {
+        const today = getTodayDate();
 
-    const today = getTodayDate();
+        if (habit.completedDates.includes(today)) {
 
-    if (habit.completedDates.includes(today)) {
+            habit.completedDates = habit.completedDates.filter(
+                date => date !== today
+            );
 
-        habit.completedDates = habit.completedDates.filter(
-            date => date !== today
-        );
+        } else {
 
-    } else {
+            habit.completedDates.push(today);
 
-        habit.completedDates.push(today);
-
-    }
-
-    saveHabits();
-
-    renderHabits();
-
-}
-
-
-// DELETE
-
-if (button.classList.contains("delete-btn")) {
-
-    const confirmDelete = confirm(
-        `Are you sure you want to delete "${habit.name}"?`
-    );
-
-    if (confirmDelete) {
-
-        habits = habits.filter(item => item.id !== habitId);
+        }
 
         saveHabits();
 
@@ -394,7 +392,25 @@ if (button.classList.contains("delete-btn")) {
 
     }
 
-}
+    // DELETE
+
+    if (button.classList.contains("delete-btn")) {
+
+        const confirmDelete = confirm(
+            `Are you sure you want to delete "${habit.name}"?`
+        );
+
+        if (confirmDelete) {
+
+            habits = habits.filter(item => item.id !== habitId);
+
+            saveHabits();
+
+            renderHabits();
+
+        }
+
+    }
 
 });
 
@@ -402,25 +418,25 @@ if (button.classList.contains("delete-btn")) {
 
 const fallbackQuotes = [
 
-{
-    quote: "Small steps every day lead to big results.",
-    author: "Unknown"
-},
+    {
+        quote: "Small steps every day lead to big results.",
+        author: "Unknown"
+    },
 
-{
-    quote: "Success is the sum of small efforts repeated daily.",
-    author: "Robert Collier"
-},
+    {
+        quote: "Success is the sum of small efforts repeated daily.",
+        author: "Robert Collier"
+    },
 
-{
-    quote: "Great things are done by a series of small things brought together.",
-    author: "Vincent van Gogh"
-},
+    {
+        quote: "Great things are done by a series of small things brought together.",
+        author: "Vincent van Gogh"
+    },
 
-{
-    quote: "It always seems impossible until it's done.",
-    author: "Nelson Mandela"
-}
+    {
+        quote: "It always seems impossible until it's done.",
+        author: "Nelson Mandela"
+    }
 
 ];
 
@@ -428,49 +444,49 @@ const fallbackQuotes = [
 
 async function fetchDailyQuote() {
 
-quoteText.textContent = "Loading...";
+    quoteText.textContent = "Loading...";
 
-quoteAuthor.textContent = "";
+    quoteAuthor.textContent = "";
 
-try {
+    try {
 
-    const response = await fetch(
-        "https://dummyjson.com/quotes/random"
-    );
+        const response = await fetch(
+            "https://dummyjson.com/quotes/random"
+        );
 
-    if (!response.ok) {
+        if (!response.ok) {
 
-        throw new Error("Quote request failed");
+            throw new Error("Quote request failed");
+
+        }
+
+        const data = await response.json();
+
+        if (!data.quote || !data.author) {
+
+            throw new Error("Invalid quote data");
+
+        }
+
+        quoteText.textContent = `"${data.quote}"`;
+
+        quoteAuthor.textContent = `— ${data.author}`;
+
+    } catch (error) {
+
+        console.error("Quote API error:", error);
+
+        const randomIndex = Math.floor(
+            Math.random() * fallbackQuotes.length
+        );
+
+        const quote = fallbackQuotes[randomIndex];
+
+        quoteText.textContent = `"${quote.quote}"`;
+
+        quoteAuthor.textContent = `— ${quote.author}`;
 
     }
-
-    const data = await response.json();
-
-    if (!data.quote || !data.author) {
-
-        throw new Error("Invalid quote data");
-
-    }
-
-    quoteText.textContent = `"${data.quote}"`;
-
-    quoteAuthor.textContent = `— ${data.author}`;
-
-} catch (error) {
-
-    console.error("Quote API error:", error);
-
-    const randomIndex = Math.floor(
-        Math.random() * fallbackQuotes.length
-    );
-
-    const quote = fallbackQuotes[randomIndex];
-
-    quoteText.textContent = `"${quote.quote}"`;
-
-    quoteAuthor.textContent = `— ${quote.author}`;
-
-}
 
 }
 
