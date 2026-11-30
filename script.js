@@ -1,6 +1,8 @@
 // ======================================
 // HABITLY - WEEK 2 + WEEK 3
+// STREAK COUNTER UPDATE
 // ======================================
+
 
 // 1. SELECT HTML ELEMENTS
 
@@ -17,6 +19,7 @@ const currentDate = document.getElementById("currentDate");
 
 const quoteText = document.getElementById("quoteText");
 const quoteAuthor = document.getElementById("quoteAuthor");
+
 
 // 2. HABIT DATA
 
@@ -57,6 +60,7 @@ let habits = loadHabits();
 
 let selectedEmoji = "🌱";
 
+
 // 3. GET TODAY'S DATE
 
 function getTodayDate() {
@@ -72,6 +76,7 @@ function getTodayDate() {
     return `${year}-${month}-${day}`;
 
 }
+
 
 // WEEK 3: GET DATE BASED ON DAYS AGO
 
@@ -91,6 +96,33 @@ function getDateString(daysAgo) {
 
 }
 
+
+// WEEK 3: CALCULATE CURRENT STREAK
+
+function calculateStreak(completedDates) {
+
+    let streak = 0;
+
+    // Start from today if completed.
+    // Otherwise start from yesterday.
+
+    let daysAgo = completedDates.includes(getTodayDate()) ? 0 : 1;
+
+    // Count consecutive completed days.
+
+    while (completedDates.includes(getDateString(daysAgo))) {
+
+        streak++;
+
+        daysAgo++;
+
+    }
+
+    return streak;
+
+}
+
+
 // DISPLAY CURRENT DATE
 
 currentDate.textContent = new Date().toLocaleDateString("en-IN", {
@@ -99,6 +131,7 @@ currentDate.textContent = new Date().toLocaleDateString("en-IN", {
     month: "long",
     year: "numeric"
 });
+
 
 // 4. LOAD HABITS FROM LOCAL STORAGE
 
@@ -122,7 +155,9 @@ function loadHabits() {
                     Array.isArray(habit.completedDates)
                 )
             ) {
+
                 return parsedHabits;
+
             }
 
         }
@@ -136,6 +171,7 @@ function loadHabits() {
     return defaultHabits;
 
 }
+
 
 // 5. SAVE HABITS
 
@@ -155,11 +191,14 @@ function saveHabits() {
 
 }
 
+
 // 6. CREATE HABIT CARD
 
 function createHabitCard(habit) {
 
     const isCompleted = habit.completedDates.includes(getTodayDate());
+
+    const streak = calculateStreak(habit.completedDates);
 
     return `
 
@@ -172,6 +211,12 @@ function createHabitCard(habit) {
             <p class="habit-status">
 
                 ${isCompleted ? "✨ Completed today!" : "🌱 One step at a time."}
+
+            </p>
+
+            <p class="habit-streak">
+
+                🔥 ${streak} Day Streak
 
             </p>
 
@@ -206,6 +251,7 @@ function createHabitCard(habit) {
 
 }
 
+
 // PREVENT HTML INJECTION
 
 function escapeHTML(value) {
@@ -225,6 +271,7 @@ function escapeHTML(value) {
     });
 
 }
+
 
 // 7. RENDER ALL HABITS
 
@@ -254,6 +301,7 @@ function renderHabits() {
 
 }
 
+
 // 8. UPDATE SUMMARY
 
 function updateSummary() {
@@ -270,6 +318,7 @@ function updateSummary() {
 
 }
 
+
 // 9. SHOW FORM MESSAGE
 
 function showMessage(message) {
@@ -277,6 +326,7 @@ function showMessage(message) {
     formMessage.textContent = message;
 
 }
+
 
 // 10. EMOJI SELECTION
 
@@ -297,6 +347,7 @@ emojiButtons.forEach(button => {
     });
 
 });
+
 
 // 11. ADD NEW HABIT
 
@@ -354,6 +405,7 @@ habitForm.addEventListener("submit", function(event) {
 
 });
 
+
 // 12. COMPLETE AND DELETE HABITS
 
 habitGrid.addEventListener("click", function(event) {
@@ -367,6 +419,7 @@ habitGrid.addEventListener("click", function(event) {
     const habit = habits.find(item => item.id === habitId);
 
     if (!habit) return;
+
 
     // COMPLETE / UNDO
 
@@ -392,6 +445,7 @@ habitGrid.addEventListener("click", function(event) {
 
     }
 
+
     // DELETE
 
     if (button.classList.contains("delete-btn")) {
@@ -413,6 +467,7 @@ habitGrid.addEventListener("click", function(event) {
     }
 
 });
+
 
 // 13. DAILY QUOTE FALLBACK
 
@@ -439,6 +494,7 @@ const fallbackQuotes = [
     }
 
 ];
+
 
 // 14. FETCH DAILY QUOTE
 
@@ -489,6 +545,7 @@ async function fetchDailyQuote() {
     }
 
 }
+
 
 // 15. INITIALIZE APPLICATION
 
