@@ -1,186 +1,255 @@
-<!DOCTYPE html><html lang="en"><head>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Habitly - Build better habits, one day at a time."><title>Habitly | Your Daily Habit Tracker</title>
 
-<link rel="stylesheet" href="style.css">
+    <meta name="description" content="Habitly - Build better habits, one day at a time.">
+    <meta name="theme-color" content="#F8FAFC">
 
-</head><body><!-- HEADER -->
+    <title>Habitly | Your Daily Habit Tracker</title>
 
-<header>
-    <div class="container navbar">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        <div>
-            <div class="logo">🌿 Habit<span>ly.</span></div>
-            <p class="date">Your little steps create big changes.</p>
-        </div>
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("habitlyTheme");
+            const systemDark = window.matchMedia(
+                "(prefers-color-scheme: dark)"
+            ).matches;
 
-        <div class="date" id="currentDate"></div>
+            document.documentElement.dataset.theme =
+                savedTheme || (systemDark ? "dark" : "light");
+        })();
+    </script>
 
-    </div>
-</header>
+    <link rel="stylesheet" href="style.css">
+</head>
 
+<body>
 
-<main class="container">
+    <!-- HEADER -->
+    <header>
+        <div class="container navbar">
 
-    <!-- WELCOME SECTION -->
+            <div class="brand">
+                <div class="logo">🌿 Habit<span>ly.</span></div>
+                <p class="date">Your little steps create big changes.</p>
+            </div>
 
-    <section class="welcome">
+            <div class="header-actions">
+                <div class="date" id="currentDate"></div>
 
-        <div class="welcome-content">
-
-            <span class="welcome-label">YOUR DAILY GROWTH SPACE</span>
-
-            <h1>Small steps. Big changes. 🌱</h1>
-
-            <p>
-                Build consistency, celebrate progress, and become
-                a better version of yourself every day.
-            </p>
-
-            <div class="welcome-note">
-                ✨ Every habit brings you closer to your goals.
+                <button
+                    type="button"
+                    id="themeToggle"
+                    class="theme-toggle"
+                    aria-label="Switch to dark mode"
+                    title="Toggle theme"
+                >🌙</button>
             </div>
 
         </div>
+    </header>
 
-        <div class="welcome-decoration">🌿</div>
 
-    </section>
+    <main class="container">
 
+        <!-- WELCOME -->
+        <section class="welcome">
 
-    <!-- DAILY QUOTE -->
+            <div class="welcome-content">
 
-    <section class="quote-card">
+                <span class="welcome-label">
+                    YOUR DAILY GROWTH SPACE
+                </span>
 
-        <span>✨ DAILY INSPIRATION</span>
+                <h1>Small steps. Big changes. 🌱</h1>
 
-        <p id="quoteText">Loading...</p>
+                <p>
+                    Build consistency, celebrate progress, and become
+                    a better version of yourself every day.
+                </p>
 
-        <small id="quoteAuthor"></small>
+                <div class="welcome-note">
+                    ✨ Every habit brings you closer to your goals.
+                </div>
 
-    </section>
+            </div>
 
+            <div class="welcome-decoration" aria-hidden="true">🌿</div>
 
-    <!-- SUMMARY -->
+        </section>
 
-    <section aria-label="Habit Summary">
 
-        <div class="stats">
+        <!-- DAILY QUOTE -->
+        <section class="quote-card" aria-label="Daily inspiration">
 
-            <article class="stat-card">
+            <span>✨ DAILY INSPIRATION</span>
 
-                <p>✅ Done Today</p>
+            <p id="quoteText" aria-live="polite">Loading...</p>
 
-                <h2 id="doneToday">0/0</h2>
+            <small id="quoteAuthor"></small>
 
-                <small>Every small step counts!</small>
+        </section>
 
-            </article>
 
+        <!-- SUMMARY -->
+        <section aria-label="Habit Summary">
 
-            <article class="stat-card">
+            <div class="stats">
 
-                <p>🌱 Total Habits</p>
+                <article class="stat-card">
 
-                <h2 id="totalHabits">0</h2>
+                    <p>✅ Done Today</p>
 
-                <small>Keep building better habits.</small>
+                    <h2 id="doneToday">0/0</h2>
 
-            </article>
+                    <small>Every small step counts!</small>
 
-        </div>
+                </article>
 
-    </section>
+                <article class="stat-card">
 
+                    <p>🌱 Total Habits</p>
 
-    <!-- ADD HABIT -->
+                    <h2 id="totalHabits">0</h2>
 
-    <section class="add-habit-section">
+                    <small>Keep building better habits.</small>
 
-        <div class="section-heading">
+                </article>
 
-            <h2>Add a New Habit ✨</h2>
+            </div>
 
-            <span>Start with one small step.</span>
+        </section>
 
-        </div>
 
+        <!-- ADD HABIT -->
+        <section class="add-habit-section">
 
-        <form id="habitForm">
+            <div class="section-heading">
 
-            <input
-                type="text"
-                id="habitInput"
-                placeholder="Enter your new habit..."
-                maxlength="40"
-                autocomplete="off"
-            >
+                <h2>Add a New Habit ✨</h2>
 
-            <button type="submit">+ Add Habit</button>
+                <span>Start with one small step.</span>
 
-        </form>
+            </div>
 
+            <form id="habitForm">
 
-        <div class="emoji-picker">
+                <input
+                    type="text"
+                    id="habitInput"
+                    placeholder="Enter your new habit..."
+                    maxlength="40"
+                    autocomplete="off"
+                    aria-label="New habit name"
+                    required
+                >
 
-            <span>Select an emoji:</span>
+                <button type="submit">+ Add Habit</button>
 
-            <button type="button" class="emoji-btn selected" data-emoji="🌱">🌱</button>
+            </form>
 
-            <button type="button" class="emoji-btn" data-emoji="📚">📚</button>
+            <div class="emoji-picker">
 
-            <button type="button" class="emoji-btn" data-emoji="💧">💧</button>
+                <span>Select an emoji:</span>
 
-            <button type="button" class="emoji-btn" data-emoji="🏃">🏃</button>
+                <button type="button" class="emoji-btn selected" data-emoji="🌱" aria-label="Select seedling emoji" aria-pressed="true">🌱</button>
 
-            <button type="button" class="emoji-btn" data-emoji="🧘">🧘</button>
+                <button type="button" class="emoji-btn" data-emoji="📚" aria-label="Select books emoji" aria-pressed="false">📚</button>
 
-            <button type="button" class="emoji-btn" data-emoji="✍️">✍️</button>
+                <button type="button" class="emoji-btn" data-emoji="💧" aria-label="Select water emoji" aria-pressed="false">💧</button>
 
-            <button type="button" class="emoji-btn" data-emoji="🎯">🎯</button>
+                <button type="button" class="emoji-btn" data-emoji="🏃" aria-label="Select running emoji" aria-pressed="false">🏃</button>
 
-        </div>
+                <button type="button" class="emoji-btn" data-emoji="🧘" aria-label="Select meditation emoji" aria-pressed="false">🧘</button>
 
+                <button type="button" class="emoji-btn" data-emoji="✍️" aria-label="Select writing emoji" aria-pressed="false">✍️</button>
 
-        <p id="formMessage" aria-live="polite"></p>
+                <button type="button" class="emoji-btn" data-emoji="🎯" aria-label="Select target emoji" aria-pressed="false">🎯</button>
 
-    </section>
+            </div>
 
+            <p id="formMessage" aria-live="polite"></p>
 
-    <!-- HABIT LIST -->
+        </section>
 
-    <section aria-label="Daily Habits">
 
-        <div class="section-heading">
+        <!-- WEEKLY DASHBOARD AND HABITS -->
+        <section id="dashboardSection" aria-label="Habit Progress">
 
-            <h2>My Daily Habits 🌱</h2>
+            <div class="section-heading">
 
-            <span>Small habits, big results.</span>
+                <h2>My Daily Habits 🌱</h2>
 
-        </div>
+                <span>Small habits, big results.</span>
 
+            </div>
 
-        <div class="habit-grid" id="habitGrid">
+            <div id="week3Dashboard">
 
-        </div>
+                <div class="week3-dashboard">
 
-    </section>
+                    <article class="week3-stat">
+                        <h4>🏆 Best Streak</h4>
+                        <strong id="bestStreak">0 Days</strong>
+                    </article>
 
-</main>
+                    <article class="week3-stat">
+                        <h4>📈 This Week</h4>
+                        <strong id="thisWeek">0%</strong>
+                    </article>
 
+                    <article class="week3-stat">
+                        <h4>🔥 Total Habits</h4>
+                        <strong id="week3Total">0</strong>
+                    </article>
 
-<!-- FOOTER -->
+                </div>
 
-<footer>
+                <div class="weekly-chart-card">
 
-    <p>Built with the CodGen Frontend Internship | codgen.in</p>
+                    <h3>📊 Weekly Progress</h3>
 
-    <p>🌿 Made with care, one habit at a time.</p>
+                    <div class="weekly-chart" id="weeklyChart"></div>
 
-</footer>
+                </div>
 
+                <div class="habit-filters" aria-label="Filter habits">
 
-<script src="script.js?v=3"></script>
+                    <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
 
-</body></html>
+                    <button class="filter-btn" data-filter="done" aria-pressed="false">Done Today</button>
+
+                    <button class="filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
+
+                </div>
+
+            </div>
+
+            <div class="habit-grid" id="habitGrid" aria-live="polite"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>Built with the CodGen Frontend Internship | codgen.in</p>
+
+        <p>🌿 Made with care, one habit at a time.</p>
+
+    </footer>
+
+
+    <script src="script.js?v=4"></script>
+
+</body>
+                    </html>
+                    
